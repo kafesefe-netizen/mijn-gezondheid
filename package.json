@@ -1,0 +1,9 @@
+{
+  "name": "mijn-gezondheid",
+  "version": "1.0.0",
+  "description": "PWA om voeding, beweging, slaap en gewicht bij te houden",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  }
+}
