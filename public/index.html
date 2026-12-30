@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#14532d">
+  <title>Mijn Gezondheid</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- data-tekst="..." is de naam van een tekst in talen.js.
+       Zo kan app.js de tekst in het Nederlands of Engels neerzetten. -->
+  <header>
+    <h1 data-tekst="titel">Mijn Gezondheid</h1>
+    <button type="button" id="taalknop">English</button>
+  </header>
+
+  <main>
+    <section aria-labelledby="kop-formulier">
+      <h2 id="kop-formulier">Toevoegen</h2>
+
+      <form id="formulier">
+        <label for="datum" data-tekst="datum">Datum</label>
+        <input type="date" id="datum" required>
+
+        <label for="categorie" data-tekst="categorie">Categorie</label>
+        <select id="categorie">
+          <option value="voeding" data-tekst="voeding">Voeding</option>
+          <option value="beweging" data-tekst="beweging">Beweging</option>
+          <option value="slaap" data-tekst="slaap">Slaap</option>
+          <option value="gewicht" data-tekst="gewicht">Gewicht</option>
+          <option value="overig" data-tekst="overig">Overig</option>
+        </select>
+
+        <label for="omschrijving" data-tekst="omschrijving">Omschrijving</label>
+        <input type="text" id="omschrijving" maxlength="60" required>
+
+        <label for="hoeveelheid" data-tekst="hoeveelheid">Hoeveelheid</label>
+        <div class="naast-elkaar">
+          <input type="number" id="hoeveelheid" min="0.01" max="99999" step="0.01" required>
+          <select id="eenheid" aria-label="Eenheid">
+            <option value="kcal" data-tekst="kcal">kcal</option>
+            <option value="aantal" data-tekst="aantal">aantal</option>
+            <option value="kg" data-tekst="kg">kg</option>
+            <option value="uur" data-tekst="uur">uur</option>
+            <option value="min" data-tekst="min">min</option>
+          </select>
+        </div>
+
+        <button type="submit" data-tekst="opslaan">Opslaan</button>
+        <button type="button" id="annuleren" class="rustig" data-tekst="annuleren" hidden>Annuleren</button>
+      </form>
+    </section>
+
+    <section aria-labelledby="kop-overzicht">
+      <h2 id="kop-overzicht" data-tekst="overzicht">Overzicht</h2>
+
+      <div class="naast-elkaar">
+        <select id="periode" aria-label="Periode">
+          <option value="dag" data-tekst="dag">Dag</option>
+          <option value="week" data-tekst="week">Week</option>
+          <option value="maand" data-tekst="maand">Maand</option>
+        </select>
+        <input type="date" id="overzichtdatum" aria-label="Datum">
+      </div>
+
+      <p id="periodetekst"></p>
+
+      <!-- app.js vult de totalen, de grafiek en de lijst -->
+      <ul id="samenvatting"></ul>
+
+      <figure id="grafiekblok">
+        <figcaption>
+          <label for="grafiekkeuze" data-tekst="perDag">Per dag</label>
+          <select id="grafiekkeuze">
+            <option value="beweging" data-tekst="beweging">Beweging</option>
+            <option value="slaap" data-tekst="slaap">Slaap</option>
+            <option value="voeding" data-tekst="voeding">Voeding</option>
+          </select>
+        </figcaption>
+        <ol id="grafiek"></ol>
+        <p id="grafiek-leeg" data-tekst="grafiekLeeg" hidden>Nog geen gegevens voor deze grafiek.</p>
+      </figure>
+
+      <ul id="lijst"></ul>
+      <p id="leeg" data-tekst="leeg" hidden>Nog niets ingevoerd in deze periode.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p id="status" role="status"></p>
+  </footer>
+
+  <!-- Hier wordt al het JavaScript geladen -->
+  <script src="talen.js"></script>
+  <script src="opslag.js"></script>
+  <script src="rekenen.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
