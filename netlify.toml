@@ -1,0 +1,3 @@
+# Vertelt Netlify dat de app in de map "public" staat
+[build]
+  publish = "public"
